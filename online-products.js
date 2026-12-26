@@ -6,11 +6,11 @@ window.NICKS_PRODUCTS_READY = (async () => {
   if (!config || !config.apiKey) return;
   configured = true;
   const { initializeApp, getApps } = await import('https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js');
-  const { getFirestore, doc, getDoc, collection, getDocs } = await import('https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js');
+  const { getFirestore, doc, getDoc, collection, getDocs, query, where } = await import('https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js');
   const db = getFirestore(getApps()[0] || initializeApp(config));
   const marker = await getDoc(doc(db, 'settings', 'catalogue'));
   if (!marker.exists() || marker.data().initialized !== true) return;
-  const snapshot = await getDocs(collection(db, 'products'));
+  const snapshot = await getDocs(query(collection(db, 'products'), where('published', '==', true)));
   window.NICKS_PRODUCTS = snapshot.docs.map(d => ({ ...d.data(), id: d.id }));
  } catch (error) {
    console.error('Firebase catalogue unavailable', error);
