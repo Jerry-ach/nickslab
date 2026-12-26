@@ -11,7 +11,7 @@ window.NICKS_PRODUCTS_READY = (async () => {
   const marker = await getDoc(doc(db, 'settings', 'catalogue'));
   if (!marker.exists() || marker.data().initialized !== true) return;
   const snapshot = await getDocs(query(collection(db, 'products'), where('published', '==', true)));
-  window.NICKS_PRODUCTS = snapshot.docs.map(d => ({ ...d.data(), id: d.id }));
+  window.NICKS_PRODUCTS = snapshot.docs.map(d => ({ id: d.id, ...d.data() }));
  } catch (error) {
    console.error('Firebase catalogue unavailable', error);
   window.NICKS_PRODUCTS = configured ? [] : fallback;
