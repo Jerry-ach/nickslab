@@ -72,7 +72,7 @@ Promise.resolve(window.NICKS_PRODUCTS_READY).then(()=>{
  const track=document.getElementById('product-track');if(!track)return;
  const all=Array.isArray(window.NICKS_PRODUCTS)?window.NICKS_PRODUCTS.filter(p=>p.published!==false):[];
  if(!all.length)return;
- const allowed=u=>typeof u==='string'&&(u.startsWith('assets/')||/^https:\/\/[a-z0-9-]+\.supabase\.co\/storage\/v1\/object\/public\/product-images\//.test(u));
+ const allowed=u=>typeof u==='string'&&(u.startsWith('assets/')||/^https:\/\/[^\s"'<>]+$/i.test(u)||/^data:image\/(?:png|jpeg|webp);base64,[a-z0-9+/=]+$/i.test(u));
  track.replaceChildren();
  for(const p of all){
   const card=document.createElement('article');card.className='product-card';card.dataset.category=p.category||'Other';card.tabIndex=0;card.setAttribute('role','button');card.setAttribute('aria-label','View '+p.name+' details');
